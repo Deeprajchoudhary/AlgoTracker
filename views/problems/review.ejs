@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('../partials/head') %>
+    <title>Today's Review</title>
+</head>
+<body>
+    <%- include('../partials/nav') %>
+
+    <div class="container mt-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h3>Today's Review</h3>
+            <a href="/problems" class="btn btn-outline-secondary btn-sm">Back to All Problems</a>
+        </div>
+
+        <% if (dueItems.length === 0) { %>
+            <div class="alert alert-success">
+                Nothing due right now. Come back later, or add more problems.
+            </div>
+        <% } else { %>
+            <p class="text-muted"><%= dueItems.length %> problem(s) due for review.</p>
+
+            <% dueItems.forEach(function(log) { %>
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <h5 class="card-title mb-1"><%= log.problem.title %></h5>
+                                <p class="text-muted mb-1">
+                                    <%= log.problem.platform %> &middot; <%= log.problem.topic %> &middot;
+                                    <span class="badge
+                                        <%= log.problem.difficulty === 'Easy' ? 'bg-success' : '' %>
+                                        <%= log.problem.difficulty === 'Medium' ? 'bg-warning text-dark' : '' %>
+                                        <%= log.problem.difficulty === 'Hard' ? 'bg-danger' : '' %>
+                                    ">
+                                        <%= log.problem.difficulty %>
+                                    </span>
+                                </p>
+                                <% if (log.problem.link) { %>
+                                    <a href="<%= log.problem.link %>" target="_blank" rel="noopener noreferrer">Open problem</a>
+                                <% } %>
+                                <% if (log.problem.notes) { %>
+                                    <p class="mt-2 mb-0"><small><strong>Notes:</strong> <%= log.problem.notes %></small></p>
+                                <% } %>
+                            </div>
+                            <span class="text-muted small">Interval was: <%= ( log.interval) %>d</span>
+                        </div>
+
+                        <hr>
+
+                        <p class="mb-2"><strong>How well did you recall this?</strong></p>
+                        <form action="/problems/review/<%= log._id %>" method="post" class="d-flex gap-2 flex-wrap">
+                            <button type="submit" name="rating" value="0" class="btn btn-outline-danger btn-sm">0 - Blackout</button>
+                            <button type="submit" name="rating" value="1" class="btn btn-outline-danger btn-sm">1 - Wrong, recognized</button>
+                            <button type="submit" name="rating" value="2" class="btn btn-outline-danger btn-sm">2 - Wrong, close</button>
+                            <button type="submit" name="rating" value="3" class="btn btn-outline-warning btn-sm">3 - Correct, hard</button>
+                            <button type="submit" name="rating" value="4" class="btn btn-outline-success btn-sm">4 - Correct, hesitant</button>
+                            <button type="submit" name="rating" value="5" class="btn btn-outline-success btn-sm">5 - Easy</button>
+                        </form>
+                    </div>
+                </div>
+            <% }) %>
+        <% } %>
+    </div>
+
+    <%- include('../partials/script') %>
+</body>
+</html>

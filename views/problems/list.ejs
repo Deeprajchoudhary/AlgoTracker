@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('../partials/head') %>
+    <title>My Problems</title>
+</head>
+<body>
+    <%- include('../partials/nav') %>
+
+    <div class="container mt-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h3>My Problems</h3>
+            <a href="/problems/new" class="btn btn-primary">+ Add Problem</a>
+        </div>
+
+        <% if (problems.length === 0) { %>
+            <p class="text-muted">No problems logged yet. Add your first one!</p>
+        <% } else { %>
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Platform</th>
+                        <th>Topic</th>
+                        <th>Difficulty</th>
+                        <th>Link</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% problems.forEach(function(problem) { %>
+                        <tr>
+                            <td><%= problem.title %></td>
+                            <td><%= problem.platform %></td>
+                            <td><%= problem.topic %></td>
+                            <td>
+                                <span class="badge
+                                    <%= problem.difficulty === 'Easy' ? 'bg-success' : '' %>
+                                    <%= problem.difficulty === 'Medium' ? 'bg-warning text-dark' : '' %>
+                                    <%= problem.difficulty === 'Hard' ? 'bg-danger' : '' %>
+                                ">
+                                    <%= problem.difficulty %>
+                                </span>
+                            </td>
+                            <td>
+                                <% if (problem.link) { %>
+                                    <a href="<%= problem.link %>" target="_blank" rel="noopener noreferrer">Open</a>
+                                <% } %>
+                            </td>
+                            <td>
+                                <form action="/problems/<%= problem._id %>/delete" method="post" class="m-0"
+                                      onsubmit="return confirm('Delete this problem?');">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        <% } %>
+    </div>
+
+    <%- include('../partials/script') %>
+</body>
+</html>

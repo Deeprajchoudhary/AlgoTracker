@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('../partials/head') %>
+    <title>Dashboard</title>
+</head>
+<body>
+    <%- include('../partials/nav') %>
+
+    <div class="container mt-4">
+        <h3 class="mb-4">Dashboard</h3>
+
+        <div class="row g-3 mb-4">
+            <div class="col-6 col-md-3">
+                <div class="card text-center p-3">
+                    <div class="fs-2 fw-bold"><%= totalProblems %></div>
+                    <div class="text-muted small">Total Problems</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="card text-center p-3">
+                    <div class="fs-2 fw-bold text-danger"><%= dueTodayCount %></div>
+                    <div class="text-muted small">Due Today</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="card text-center p-3">
+                    <div class="fs-2 fw-bold text-success"><%= streak %></div>
+                    <div class="text-muted small">Day Streak</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="card text-center p-3">
+                    <a href="/problems/review" class="btn btn-primary mt-2">Go to Review</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <div class="card p-3">
+                    <h5>By Topic</h5>
+                    <% if (Object.keys(topicCounts).length === 0) { %>
+                        <p class="text-muted">No problems yet.</p>
+                    <% } else { %>
+                        <ul class="list-group list-group-flush">
+                            <% Object.entries(topicCounts).forEach(function([topic, count]) { %>
+                                <li class="list-group-item d-flex justify-content-between">
+                                    <%= topic %> <span class="badge bg-secondary"><%= count %></span>
+                                </li>
+                            <% }) %>
+                        </ul>
+                    <% } %>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card p-3">
+                    <h5>By Difficulty</h5>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex justify-content-between">
+                            Easy <span class="badge bg-success"><%= difficultyCounts.Easy %></span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                            Medium <span class="badge bg-warning text-dark"><%= difficultyCounts.Medium %></span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                            Hard <span class="badge bg-danger"><%= difficultyCounts.Hard %></span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-12">
+                <div class="card p-3">
+                    <h5>Upcoming Reviews (Next 7 Days)</h5>
+                    <% if (Object.keys(upcoming).length === 0) { %>
+                        <p class="text-muted">Nothing scheduled in the next 7 days.</p>
+                    <% } else { %>
+                        <% Object.entries(upcoming).forEach(function([date, titles]) { %>
+                            <div class="mb-2">
+                                <strong><%= date %></strong>
+                                <ul class="mb-0">
+                                    <% titles.forEach(function(title) { %>
+                                        <li><%= title %></li>
+                                    <% }) %>
+                                </ul>
+                            </div>
+                        <% }) %>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <%- include('../partials/script') %>
+</body>
+</html>

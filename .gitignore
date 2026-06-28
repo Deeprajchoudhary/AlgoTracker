@@ -1,0 +1,13 @@
+# Dependency directories
+node_modules/
+
+# Environment variables (CRITICAL TO HIDE)
+.env
+
+# Optional npm cache and debug logs
+npm-debug.log
+npm-debug.log.*
+package-lock.json
+
+# Mac OS generated files (if you are on a Mac)
+.DS_Store

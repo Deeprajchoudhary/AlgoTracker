@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('./partials/head') %>
+    <title>Home Page</title>
+</head>
+<body>
+    <%- include('./partials/nav') %>
+    <div class="container text-center mt-5 pt-5 pb-4">
+        <h1 class="display-4 fw-bold mb-4">Track Your Problems  <br>with AlgoTracker </h1>
+        <p class="lead text-muted mb-5 mx-auto" style="max-width: 700px;">
+            Log your problems, save your notes, and never forget a solution again. 
+            Our intelligent SM-2 algorithm builds a personalized daily review queue so you are always interview-ready.
+        </p>
+        
+        <% if (typeof user !== 'undefined' && user) { %>
+            <a href="/problems/dashboard" class="btn btn-primary btn-lg px-5 shadow-sm">Go to Dashboard</a>
+        <% } else { %>
+            <a href="/user/signup" class="btn btn-primary btn-lg px-4 me-3 shadow-sm">Get Started</a>
+            <a href="/user/login" class="btn btn-outline-secondary btn-lg px-4">Login</a>
+        <% } %>
+    </div>
+
+    <div class="container my-5 pb-5">
+        <div class="row g-4 text-center">
+            
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm p-4">
+                    <div class="fs-1 mb-3">📚</div>
+                    <h4 class="mb-3">Track Problems</h4>
+                    <p class="text-muted">Log problems from LeetCode, Codeforces, and more. Save your notes and approaches in one central hub.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm p-4">
+                    <div class="fs-1 mb-3">🧠</div>
+                    <h4 class="mb-3">Smart Reviews</h4>
+                    <p class="text-muted">Stop forgetting solutions. Our SM-2 spaced repetition algorithm tells you exactly what to review today.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm p-4">
+                    <div class="fs-1 mb-3">📊</div>
+                    <h4 class="mb-3">Visual Analytics</h4>
+                    <p class="text-muted">Monitor your progress with a clean dashboard. Track your day streak, topic breakdown, and upcoming reviews.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="container border-top pt-4 pb-3 text-center text-muted small">
+        <p>&copy; 2026 Built by Deepraj Choudhary. Powered by Node.js, Express, and MongoDB.</p>
+    </div>
+
+
+    <%- include('./partials/script') %>
+</body>
+</html>
